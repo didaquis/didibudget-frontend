@@ -185,7 +185,7 @@ Gently rounded corners (0.25rem) on buttons, inputs, cards and badges, which is 
 - **Most used:** the labels are long enough that each chip takes its own row, so rows are 1rem apart (`most-used-chips`) to keep a thumb off the neighbouring chip.
 
 ### Switches
-- **Style:** `ToggleButton`, Bootstrap's `form-switch` with `role="switch"`. White track when off, filled `info` when on. The label fills a 44px row, so tapping the text flips it.
+- **Style:** `ToggleButton`, Bootstrap's `form-switch` with `role="switch"`. White track when off, filled `info` when on. The label is weight 400, like every other form label, and fills a 44px row, so tapping the text flips it.
 
 ### Cards / Containers
 - **Corner Style:** 0.25rem.

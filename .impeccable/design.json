@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T22:24:03Z",
+  "generatedAt": "2026-12-03T22:35:59Z",
   "title": "Design System: didibudget",
   "extensions": {
     "colorMeta": {
@@ -87,7 +87,7 @@
       "refersTo": null,
       "description": "ToggleButton: Bootstrap form-switch with role=switch; white track off, cyan on; the label fills a 44px row.",
       "html": "<label class=\"ds-switch\"><input type=\"checkbox\" role=\"switch\" checked><span>Suggest on the dashboard</span></label>",
-      "css": ".ds-switch { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; background: #212529; color: #f8f9fa; padding: 0 1rem; font: 300 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; } .ds-switch input { appearance: none; width: 2em; height: 1em; margin: 0; border: 1px solid rgba(0, 0, 0, 0.25); border-radius: 2em; background: #fff radial-gradient(circle, rgba(0, 0, 0, 0.25) 45%, transparent 50%) left center / 1em 1em no-repeat; transition: background-position .15s ease-in-out; cursor: pointer; } .ds-switch input:checked { background-color: #0dcaf0; border-color: #0dcaf0; background-image: radial-gradient(circle, #fff 45%, transparent 50%); background-position: right center; } .ds-switch input:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); }"
+      "css": ".ds-switch { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; background: #212529; color: #f8f9fa; padding: 0 1rem; font: 400 1rem/1.5 system-ui, -apple-system, sans-serif; cursor: pointer; } .ds-switch input { appearance: none; width: 2em; height: 1em; margin: 0; border: 1px solid rgba(0, 0, 0, 0.25); border-radius: 2em; background: #fff radial-gradient(circle, rgba(0, 0, 0, 0.25) 45%, transparent 50%) left center / 1em 1em no-repeat; transition: background-position .15s ease-in-out; cursor: pointer; } .ds-switch input:checked { background-color: #0dcaf0; border-color: #0dcaf0; background-image: radial-gradient(circle, #fff 45%, transparent 50%); background-position: right center; } .ds-switch input:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); }"
     },
     {
       "name": "Outlined Card",
