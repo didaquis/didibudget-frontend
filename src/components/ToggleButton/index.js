@@ -21,7 +21,7 @@ export const ToggleButton = ({ text, screenReaderText, onToggle, isOnByDefault =
 				disabled={isDisabled}
 				onChange={onChange}
 			/>
-			<label className="form-check-label text-white fw-light ms-2" htmlFor={id}>
+			<label className="form-check-label text-white ms-2" htmlFor={id}>
 				{text}
 				{screenReaderText && <span className="visually-hidden"> {screenReaderText}</span>}
 			</label>
