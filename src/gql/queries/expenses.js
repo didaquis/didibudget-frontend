@@ -104,23 +104,6 @@ query GetExpensesSumByType($categoryType: CategoryType!) {
 }
 `
 
-export const GET_ALL_RECURRING_EXPENSE_SUGGESTIONS = gql`
-query GetAllRecurringExpenseSuggestionsAndCategories ($day: Int!) {
-	getRecurringExpenseSuggestionsByDay (day: $day) {
-		uuid
-		suggestedExpense {
-			category
-			categoryName
-			categoryEmojis
-			subcategory
-			subcategoryName
-			subcategoryEmojis
-			quantity
-		}
-	}
-}
-`
-
 export const GET_EXPENSES_AVERAGES = gql`
 query GetExpensesMonthlyAverage($excludedCategoryTypes: [CategoryType!], $currentMonth: String!) {
 	lastThreeMonthsAverage: getExpensesMonthlyAverage(

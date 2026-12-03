@@ -6,7 +6,7 @@ import { Spinner } from '../Spinner'
 import { ErrorAlert } from '../ErrorAlert'
 import { RecurringExpenseSuggestionsOverview } from '../Expenses/RecurringExpenseSuggestionsOverview'
 
-import { GET_ALL_RECURRING_EXPENSE_SUGGESTIONS } from '../../gql/queries/expenses'
+import { GET_ALL_RECURRING_EXPENSE_SUGGESTIONS } from '../../gql/queries/recurringExpenseSuggestions'
 
 export const GetRecurringExpenseSuggestions = () => {
 

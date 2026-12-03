@@ -4,31 +4,11 @@ import { BsFillCaretDownFill, BsFillCaretUpFill, BsX } from 'react-icons/bs'
 
 import { EmojiListFromCategoryOrSubcategory } from '../../EmojiListFromCategoryOrSubcategory'
 
-import { flattenCategories, filterLeaves, isSameLeaf, buildLeaf } from './utils'
+import { flattenCategories, filterLeaves, isSameLeaf, buildLeaf, buildLeafFromNames } from './utils'
 
 import './styles.css'
 
 const LEAF_ROW_CLASS_NAME = 'btn btn-link text-start text-info text-decoration-none w-100 px-0'
-
-const buildFrequentLeaf = (frequent) => {
-	if (!frequent.subcategory) {
-		return {
-			key: frequent.category,
-			label: frequent.categoryName,
-			categoryID: frequent.category,
-			subcategoryID: null,
-			emojis: frequent.categoryEmojis ?? []
-		}
-	}
-
-	return {
-		key: `${frequent.category}-${frequent.subcategory}`,
-		label: `${frequent.categoryName} › ${frequent.subcategoryName}`,
-		categoryID: frequent.category,
-		subcategoryID: frequent.subcategory,
-		emojis: [...new Set([...(frequent.categoryEmojis ?? []), ...(frequent.subcategoryEmojis ?? [])])]
-	}
-}
 
 export const CategoryPicker = ({ categories, frequentCategories, selected, onSelect }) => {
 	const [filterText, setFilterText] = useState('')
@@ -37,7 +17,7 @@ export const CategoryPicker = ({ categories, frequentCategories, selected, onSel
 	const filterInput = useRef(null)
 
 	const leaves = useMemo(() => flattenCategories(categories), [categories])
-	const frequentLeaves = useMemo(() => frequentCategories.map(buildFrequentLeaf), [frequentCategories])
+	const frequentLeaves = useMemo(() => frequentCategories.map(buildLeafFromNames), [frequentCategories])
 
 	const isFiltering = filterText.trim().length > 0
 	const hasFrequentLeaves = frequentLeaves.length > 0

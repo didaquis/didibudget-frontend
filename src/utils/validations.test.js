@@ -1,4 +1,4 @@
-import { validateLoginForm, validateRegisterForm, validateRegisterMonthlyBalanceForm, validateExpenseAmountAndDate, validateAddExpenseForm } from './validations'
+import { validateLoginForm, validateRegisterForm, validateRegisterMonthlyBalanceForm, validateExpenseAmountAndDate, validateAddExpenseForm, validateRecurringSpendingForm } from './validations'
 
 describe('validateLoginForm', () => {
 	test('should return false if email is not valid', () => {
@@ -306,5 +306,37 @@ describe('validateAddExpenseForm', () => {
 
 	test('should return false if there is no date', () => {
 		expect(validateAddExpenseForm('12.40', null, aCategory)).toBe(false)
+	})
+})
+describe('validateRecurringSpendingForm', () => {
+	const aCategory = { categoryID: 'category-id-1', subcategoryID: null }
+
+	test('should return true if amount, days and category are valid', () => {
+		expect(validateRecurringSpendingForm('12.40', 1, 5, aCategory)).toBe(true)
+	})
+
+	test('should return true if the range starts and ends on the same day', () => {
+		expect(validateRecurringSpendingForm('12.40', 15, 15, aCategory)).toBe(true)
+	})
+
+	test('should return false if the start day is after the end day', () => {
+		expect(validateRecurringSpendingForm('12.40', 28, 3, aCategory)).toBe(false)
+	})
+
+	test('should return false if no category is selected', () => {
+		expect(validateRecurringSpendingForm('12.40', 1, 5, null)).toBe(false)
+	})
+
+	test('should return false if the amount is zero', () => {
+		expect(validateRecurringSpendingForm('0', 1, 5, aCategory)).toBe(false)
+	})
+
+	test('should return false if the amount has more than two decimals', () => {
+		expect(validateRecurringSpendingForm('12.345', 1, 5, aCategory)).toBe(false)
+	})
+
+	test('should return false if a day is outside the month', () => {
+		expect(validateRecurringSpendingForm('12.40', 0, 5, aCategory)).toBe(false)
+		expect(validateRecurringSpendingForm('12.40', 1, 32, aCategory)).toBe(false)
 	})
 })
