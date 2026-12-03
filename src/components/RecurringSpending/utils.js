@@ -1,6 +1,6 @@
 /**
  * Short label of the days of the month a recurring spending is suggested on
- * @example formatDayRange(28, 3) // 'Days 28 to 3'
+ * @example formatDayRange(1, 5) // 'Days 1 to 5'
  */
 export const formatDayRange = (startDay, endDay) => {
 	if (startDay === endDay) {
@@ -11,16 +11,12 @@ export const formatDayRange = (startDay, endDay) => {
 }
 
 /**
- * Full sentence that explains when a recurring spending is suggested, including ranges that cross into the next month
- * @example describeDayRange(28, 3) // 'Shows from day 28 to day 3 of the next month.'
+ * Full sentence that explains when a recurring spending is suggested
+ * @example describeDayRange(1, 5) // 'Shows from day 1 to day 5.'
  */
 export const describeDayRange = (startDay, endDay) => {
 	if (startDay === endDay) {
 		return `Shows on day ${startDay}.`
-	}
-
-	if (startDay > endDay) {
-		return `Shows from day ${startDay} to day ${endDay} of the next month.`
 	}
 
 	return `Shows from day ${startDay} to day ${endDay}.`

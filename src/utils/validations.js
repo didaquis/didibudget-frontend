@@ -160,7 +160,7 @@ const validateAddExpenseForm = (quantity, date, selectedCategory) => {
  * Validate the recurring spending form
  * @param {Integer|Float|string} quantity - Zero is not a valid value
  * @param {number} startDay - Day of the month, 1 to 31
- * @param {number} endDay - Day of the month, 1 to 31. Lower than startDay means the range crosses into the next month
+ * @param {number} endDay - Day of the month, 1 to 31, not before startDay
  * @param {Object|null} selectedCategory - Category object with categoryID and optional subcategoryID
  * @returns {boolean}
  */
@@ -169,7 +169,7 @@ const validateRecurringSpendingForm = (quantity, startDay, endDay, selectedCateg
 		return false
 	}
 
-	return isDayOfMonth(startDay) && isDayOfMonth(endDay) && isValidExpenseAmount(quantity)
+	return isDayOfMonth(startDay) && isDayOfMonth(endDay) && startDay <= endDay && isValidExpenseAmount(quantity)
 }
 
 export {

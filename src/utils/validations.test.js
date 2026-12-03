@@ -315,8 +315,12 @@ describe('validateRecurringSpendingForm', () => {
 		expect(validateRecurringSpendingForm('12.40', 1, 5, aCategory)).toBe(true)
 	})
 
-	test('should return true if the range crosses into the next month', () => {
-		expect(validateRecurringSpendingForm('12.40', 28, 3, aCategory)).toBe(true)
+	test('should return true if the range starts and ends on the same day', () => {
+		expect(validateRecurringSpendingForm('12.40', 15, 15, aCategory)).toBe(true)
+	})
+
+	test('should return false if the start day is after the end day', () => {
+		expect(validateRecurringSpendingForm('12.40', 28, 3, aCategory)).toBe(false)
 	})
 
 	test('should return false if no category is selected', () => {

@@ -1,0 +1,4 @@
+/* Bootstrap's invalid red is under 4.5:1 on the dark page */
+.recurring-spending-days .invalid-feedback {
+	color: #ea868f;
+}

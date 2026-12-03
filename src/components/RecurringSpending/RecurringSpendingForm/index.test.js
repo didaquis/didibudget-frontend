@@ -73,12 +73,12 @@ const registerMutation = {
 		query: REGISTER_RECURRING_EXPENSE_SUGGESTION,
 		variables: {
 			isActive: true,
-			startDay: 28,
-			endDay: 3,
+			startDay: 5,
+			endDay: 20,
 			suggestedExpense: { category: 'category-id-2', subcategory: null, quantity: 12.4 }
 		}
 	},
-	result: { data: { registerRecurringExpenseSuggestion: savedSuggestion({ isActive: true, startDay: 28, endDay: 3 }) } }
+	result: { data: { registerRecurringExpenseSuggestion: savedSuggestion({ isActive: true, startDay: 5, endDay: 20 }) } }
 }
 
 const updateMutation = {
@@ -119,14 +119,46 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.getByRole('button', { name: 'Save recurring spending' })).toBeDisabled()
 		})
 
-		it('explains a range that crosses into the next month', async () => {
+		it('explains the chosen range', async () => {
+			const user = userEvent.setup()
+			renderForm()
+
+			await user.selectOptions(screen.getByLabelText(/From day/), '1')
+			await user.selectOptions(screen.getByLabelText(/To day/), '5')
+
+			expect(screen.getByText('Shows from day 1 to day 5.')).toBeVisible()
+		})
+
+		it('moves To day along when From day passes it', async () => {
+			const user = userEvent.setup()
+			renderForm()
+
+			await user.selectOptions(screen.getByLabelText(/To day/), '5')
+			await user.selectOptions(screen.getByLabelText(/From day/), '28')
+
+			expect(screen.getByLabelText(/To day/)).toHaveValue('28')
+		})
+
+		it('marks To day as invalid when it is before From day', async () => {
 			const user = userEvent.setup()
 			renderForm()
 
 			await user.selectOptions(screen.getByLabelText(/From day/), '28')
 			await user.selectOptions(screen.getByLabelText(/To day/), '3')
 
-			expect(screen.getByText('Shows from day 28 to day 3 of the next month.')).toBeVisible()
+			expect(screen.getByLabelText(/To day/)).toHaveAccessibleDescription('To day can\'t be before From day.')
+		})
+
+		it('keeps saving disabled when To day is before From day', async () => {
+			const user = userEvent.setup()
+			renderForm()
+
+			await user.type(screen.getByLabelText(/Amount/), '12.40')
+			await user.click(screen.getByRole('button', { name: /Taxes/ }))
+			await user.selectOptions(screen.getByLabelText(/From day/), '28')
+			await user.selectOptions(screen.getByLabelText(/To day/), '3')
+
+			expect(screen.getByRole('button', { name: 'Save recurring spending' })).toBeDisabled()
 		})
 
 		it('starts active', () => {
@@ -140,8 +172,8 @@ describe('RecurringSpendingForm', () => {
 			renderForm({ mocks: [registerMutation] })
 
 			await user.type(screen.getByLabelText(/Amount/), '12.40')
-			await user.selectOptions(screen.getByLabelText(/From day/), '28')
-			await user.selectOptions(screen.getByLabelText(/To day/), '3')
+			await user.selectOptions(screen.getByLabelText(/From day/), '5')
+			await user.selectOptions(screen.getByLabelText(/To day/), '20')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
 			await user.click(screen.getByRole('button', { name: 'Save recurring spending' }))
 
@@ -153,8 +185,8 @@ describe('RecurringSpendingForm', () => {
 			renderForm({ mocks: [{ ...registerMutation, result: undefined, error: new Error('Something went wrong') }] })
 
 			await user.type(screen.getByLabelText(/Amount/), '12.40')
-			await user.selectOptions(screen.getByLabelText(/From day/), '28')
-			await user.selectOptions(screen.getByLabelText(/To day/), '3')
+			await user.selectOptions(screen.getByLabelText(/From day/), '5')
+			await user.selectOptions(screen.getByLabelText(/To day/), '20')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
 			await user.click(screen.getByRole('button', { name: 'Save recurring spending' }))
 

@@ -16,6 +16,8 @@ import { formatAmount } from '../../../utils/currency'
 import { getLocalDay } from '../../../utils/utils'
 import { describeDayRange, RECURRING_SPENDING_LIST_PATH } from '../utils'
 
+import './styles.css'
+
 const DAYS_OF_MONTH = Array.from({ length: 31 }, (_, index) => index + 1)
 
 const buildInitialValues = (suggestion) => {
@@ -42,11 +44,21 @@ const hasChanged = (initial, current) => {
 		|| !isSameLeaf(initial.selected, current.selected)
 }
 
-const DaySelect = ({ id, label, value, disabled, onChange }) => {
+const DAY_RANGE_ERROR_ID = 'recurringSpendingFormDayRangeError'
+
+const DaySelect = ({ id, label, value, disabled, isInvalid = false, onChange }) => {
 	return (
 		<div className="col">
 			<label htmlFor={id} className="text-light">{label} <span className="text-danger">*</span></label>
-			<select id={id} className="form-select" value={value} disabled={disabled} onChange={(event) => onChange(Number(event.target.value))}>
+			<select
+				id={id}
+				className={`form-select${isInvalid ? ' is-invalid' : ''}`}
+				value={value}
+				disabled={disabled}
+				aria-invalid={isInvalid}
+				aria-describedby={isInvalid ? DAY_RANGE_ERROR_ID : undefined}
+				onChange={(event) => onChange(Number(event.target.value))}
+			>
 				{
 					DAYS_OF_MONTH.map(day => <option key={day} value={day}>{day}</option>)
 				}
@@ -60,6 +72,7 @@ DaySelect.propTypes = {
 	label: PropTypes.string.isRequired,
 	value: PropTypes.number.isRequired,
 	disabled: PropTypes.bool.isRequired,
+	isInvalid: PropTypes.bool,
 	onChange: PropTypes.func.isRequired
 }
 
@@ -79,6 +92,14 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 	const [saveSuggestion] = useMutation(isEditing ? UPDATE_RECURRING_EXPENSE_SUGGESTION : REGISTER_RECURRING_EXPENSE_SUGGESTION)
 
 	const isValid = validateRecurringSpendingForm(amount, startDay, endDay, selected)
+	const isDayRangeInvalid = startDay > endDay
+
+	const changeStartDay = (day) => {
+		setStartDay(day)
+		if (day > endDay) {
+			setEndDay(day)
+		}
+	}
 	const isChanged = !isEditing || hasChanged(initial, { amount, startDay, endDay, selected, isActive })
 
 	const handleSubmit = (event) => {
@@ -133,12 +154,16 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					<small className="form-text text-white-50 d-block">Use decimal point as decimal separator. Negative numbers are not valid.</small>
 				</div>
 
-				<div className="mb-4">
+				<div className="recurring-spending-days mb-4">
 					<div className="row g-3">
-						<DaySelect id="selectStartDayRecurringSpendingForm" label="From day" value={startDay} disabled={isDisabled} onChange={setStartDay} />
-						<DaySelect id="selectEndDayRecurringSpendingForm" label="To day" value={endDay} disabled={isDisabled} onChange={setEndDay} />
+						<DaySelect id="selectStartDayRecurringSpendingForm" label="From day" value={startDay} disabled={isDisabled} onChange={changeStartDay} />
+						<DaySelect id="selectEndDayRecurringSpendingForm" label="To day" value={endDay} disabled={isDisabled} isInvalid={isDayRangeInvalid} onChange={setEndDay} />
 					</div>
-					<small className="form-text text-white-50 d-block">{describeDayRange(startDay, endDay)}</small>
+					{
+						isDayRangeInvalid
+							? <p id={DAY_RANGE_ERROR_ID} className="invalid-feedback d-block mb-0">To day can&apos;t be before From day.</p>
+							: <small className="form-text text-white-50 d-block">{describeDayRange(startDay, endDay)}</small>
+					}
 				</div>
 
 				<div className="mb-4" role="group" aria-labelledby="recurringSpendingFormCategoryLabel">

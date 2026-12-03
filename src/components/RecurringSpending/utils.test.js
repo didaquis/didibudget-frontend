@@ -22,8 +22,4 @@ describe('describeDayRange', () => {
 	test('describes a range within the month', () => {
 		expect(describeDayRange(1, 5)).toBe('Shows from day 1 to day 5.')
 	})
-
-	test('says when the range ends in the next month', () => {
-		expect(describeDayRange(28, 3)).toBe('Shows from day 28 to day 3 of the next month.')
-	})
 })
