@@ -8,7 +8,7 @@ export const RecurringExpenseSuggestionsOverview = ({ suggestions }) => {
 
 	return (
 		<section className="mt-5">
-			<SectionTitle text='Recurring spending' />
+			<SectionTitle text='Spending suggestions' />
 			<ul className="list-group list-group-flush">
 				{
 					suggestions.map(suggestion => (

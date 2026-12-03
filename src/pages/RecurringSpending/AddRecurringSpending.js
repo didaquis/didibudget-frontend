@@ -6,7 +6,7 @@ import { GetRecurringSpendingFormData } from '../../components/RecurringSpending
 const AddRecurringSpending = () => {
 	return (
 		<Fragment>
-			<PageTitle text='Add recurring spending' />
+			<PageTitle text='Add spending suggestion' />
 			<GetRecurringSpendingFormData />
 		</Fragment>
 	)

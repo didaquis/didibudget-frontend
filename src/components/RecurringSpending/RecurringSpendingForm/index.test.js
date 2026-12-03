@@ -101,7 +101,7 @@ const renderForm = ({ mocks = [], suggestionToEdit } = {}) => {
 			<MemoryRouter initialEntries={['/form']}>
 				<Routes>
 					<Route path="/form" element={<RecurringSpendingForm categories={categories} frequentCategories={frequentCategories} suggestion={suggestionToEdit} />} />
-					<Route path="/recurring-spending/list" element={<p>Recurring spending list</p>} />
+					<Route path="/spending-suggestion/list" element={<p>Spending suggestions list</p>} />
 				</Routes>
 			</MemoryRouter>
 		</MockedProvider>
@@ -116,7 +116,7 @@ describe('RecurringSpendingForm', () => {
 
 			await user.type(screen.getByLabelText(/Amount/), '12.40')
 
-			expect(screen.getByRole('button', { name: 'Save recurring spending' })).toBeDisabled()
+			expect(screen.getByRole('button', { name: 'Save suggestion' })).toBeDisabled()
 		})
 
 		it('explains the chosen range', async () => {
@@ -158,7 +158,7 @@ describe('RecurringSpendingForm', () => {
 			await user.selectOptions(screen.getByLabelText(/From day/), '28')
 			await user.selectOptions(screen.getByLabelText(/To day/), '3')
 
-			expect(screen.getByRole('button', { name: 'Save recurring spending' })).toBeDisabled()
+			expect(screen.getByRole('button', { name: 'Save suggestion' })).toBeDisabled()
 		})
 
 		it('does not offer pausing', () => {
@@ -167,7 +167,7 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.queryByRole('switch', { name: 'Suggest on the dashboard' })).not.toBeInTheDocument()
 		})
 
-		it('saves the recurring spending and goes back to the list', async () => {
+		it('saves the spending suggestion and goes back to the list', async () => {
 			const user = userEvent.setup()
 			renderForm({ mocks: [registerMutation] })
 
@@ -175,9 +175,9 @@ describe('RecurringSpendingForm', () => {
 			await user.selectOptions(screen.getByLabelText(/From day/), '5')
 			await user.selectOptions(screen.getByLabelText(/To day/), '20')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
-			await user.click(screen.getByRole('button', { name: 'Save recurring spending' }))
+			await user.click(screen.getByRole('button', { name: 'Save suggestion' }))
 
-			expect(await screen.findByText('Recurring spending list')).toBeVisible()
+			expect(await screen.findByText('Spending suggestions list')).toBeVisible()
 		})
 
 		it('stays on the form and shows the error when saving fails', async () => {
@@ -188,14 +188,14 @@ describe('RecurringSpendingForm', () => {
 			await user.selectOptions(screen.getByLabelText(/From day/), '5')
 			await user.selectOptions(screen.getByLabelText(/To day/), '20')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
-			await user.click(screen.getByRole('button', { name: 'Save recurring spending' }))
+			await user.click(screen.getByRole('button', { name: 'Save suggestion' }))
 
 			expect(await screen.findByRole('alert')).toHaveTextContent('Something went wrong')
 		})
 	})
 
 	describe('when editing', () => {
-		it('fills the fields with the recurring spending', () => {
+		it('fills the fields with the spending suggestion', () => {
 			renderForm({ suggestionToEdit: suggestion })
 
 			expect(screen.getByLabelText(/Amount/)).toHaveValue(50)
@@ -210,7 +210,7 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.getByRole('switch', { name: 'Suggest on the dashboard' })).not.toBeChecked()
 		})
 
-		it('says a paused recurring spending is not suggested', async () => {
+		it('says a paused spending suggestion is not suggested', async () => {
 			const user = userEvent.setup()
 			renderForm({ suggestionToEdit: suggestion })
 
@@ -235,7 +235,7 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
 		})
 
-		it('saves a paused recurring spending without its old subcategory', async () => {
+		it('saves a paused spending suggestion without its old subcategory', async () => {
 			const user = userEvent.setup()
 			renderForm({ suggestionToEdit: suggestion, mocks: [updateMutation] })
 
@@ -244,7 +244,7 @@ describe('RecurringSpendingForm', () => {
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
 			await user.click(screen.getByRole('button', { name: 'Save changes' }))
 
-			expect(await screen.findByText('Recurring spending list')).toBeVisible()
+			expect(await screen.findByText('Spending suggestions list')).toBeVisible()
 		})
 	})
 })

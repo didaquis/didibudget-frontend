@@ -124,7 +124,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 		}
 
 		saveSuggestion({ variables }).then(() => {
-			const message = `${formatAmount(quantity.toFixed(2))} · ${selected.label}`
+			const message = `Suggestion saved: ${formatAmount(quantity.toFixed(2))} · ${selected.label}`
 			navigate(RECURRING_SPENDING_LIST_PATH, { state: { notice: { id: Date.now(), message } } })
 		}).catch(e => {
 			setError(e.message)
@@ -186,7 +186,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 				</div>
 
 				<div>
-					<SubmitButton disabled={isDisabled || !isValid || !isChanged}>{isEditing ? 'Save changes' : 'Save recurring spending'}</SubmitButton>
+					<SubmitButton disabled={isDisabled || !isValid || !isChanged}>{isEditing ? 'Save changes' : 'Save suggestion'}</SubmitButton>
 					{
 						isValid && !isChanged
 							? <small className="d-block text-white-50 mt-1">Change a field to save.</small>

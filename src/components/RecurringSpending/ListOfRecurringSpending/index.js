@@ -52,13 +52,15 @@ export const ListOfRecurringSpending = ({ suggestions, refetch }) => {
 		<section>
 			<SuccessToast notice={notice} />
 
+			<p className="text-white-50">Each suggestion shows on the dashboard on its days. No spending is logged until you tap Save there.</p>
+
 			<div className="d-grid d-md-block mb-4">
-				<Link to="/recurring-spending/add" className="btn btn-lg btn-outline-info">Add recurring spending</Link>
+				<Link to="/spending-suggestion/add" className="btn btn-lg btn-outline-info">Add spending suggestion</Link>
 			</div>
 
 			{
 				rows.length === 0
-					? <EmptyState message="No recurring spending yet." />
+					? <EmptyState message="No spending suggestions yet." />
 					: (
 						<ul className="list-group list-group-flush">
 							{
@@ -75,10 +77,10 @@ export const ListOfRecurringSpending = ({ suggestions, refetch }) => {
 												</p>
 											</div>
 											<div className="d-flex align-items-center">
-												<Link to={`/recurring-spending/edit/${row.uuid}`} className="button-edit" aria-label={`Edit ${row.name}, ${row.amount}`}>
+												<Link to={`/spending-suggestion/edit/${row.uuid}`} className="button-edit" aria-label={`Edit ${row.name}, ${row.amount}`}>
 													<BsPencil size={20} aria-hidden="true" />
 												</Link>
-												<ButtonDelete uuid={row.uuid} title="Delete this recurring spending?" record={row.record} deleteMutation={deleteSuggestion} onDelete={refetch} />
+												<ButtonDelete uuid={row.uuid} title="Delete this spending suggestion?" record={row.record} deleteMutation={deleteSuggestion} onDelete={refetch} />
 											</div>
 										</div>
 									</li>
