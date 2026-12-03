@@ -52,3 +52,27 @@ export const isSameLeaf = (leaf, selected) => {
 
 	return leaf.categoryID === selected.categoryID && leaf.subcategoryID === selected.subcategoryID
 }
+
+/**
+ * Builds a leaf from a record that already carries the category and subcategory names,
+ * such as a most used category or a recurring spending
+ */
+export const buildLeafFromNames = (record) => {
+	if (!record.subcategory) {
+		return {
+			key: record.category,
+			label: record.categoryName,
+			categoryID: record.category,
+			subcategoryID: null,
+			emojis: record.categoryEmojis ?? []
+		}
+	}
+
+	return {
+		key: `${record.category}-${record.subcategory}`,
+		label: `${record.categoryName} › ${record.subcategoryName}`,
+		categoryID: record.category,
+		subcategoryID: record.subcategory,
+		emojis: [...new Set([...(record.categoryEmojis ?? []), ...(record.subcategoryEmojis ?? [])])]
+	}
+}

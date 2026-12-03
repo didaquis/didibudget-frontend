@@ -115,21 +115,30 @@ const validateRegisterMonthlyBalanceForm = (balance, year, month) => {
  * @returns {boolean}         		- True means data is valid
  */
 const validateExpenseAmountAndDate = (quantity, date) => {
-	let dataIsValid = true
-
-	if (!quantity || Math.sign(quantity) !== 1) {
-		dataIsValid = false
-	}
-
 	if (!date || Object.prototype.toString.call(date) !== '[object Date]') {
-		dataIsValid = false
+		return false
 	}
 
-	if (!regexQuantityOfMoney.test(quantity)) {
-		dataIsValid = false
-	}
+	return isValidExpenseAmount(quantity)
+}
 
-	return dataIsValid
+/**
+ * @param {Integer|Float|string} quantity - Zero is not a valid value
+ * @returns {boolean}
+ */
+const isValidExpenseAmount = (quantity) => {
+	return Boolean(quantity) && Math.sign(quantity) === 1 && regexQuantityOfMoney.test(quantity)
+}
+
+const FIRST_DAY_OF_MONTH = 1
+const LAST_DAY_OF_MONTH = 31
+
+/**
+ * @param {unknown} day
+ * @returns {boolean}
+ */
+const isDayOfMonth = (day) => {
+	return Number.isInteger(day) && day >= FIRST_DAY_OF_MONTH && day <= LAST_DAY_OF_MONTH
 }
 
 /**
@@ -147,6 +156,21 @@ const validateAddExpenseForm = (quantity, date, selectedCategory) => {
 	return validateExpenseAmountAndDate(quantity, date)
 }
 
+/**
+ * Validate the recurring spending form
+ * @param {Integer|Float|string} quantity - Zero is not a valid value
+ * @param {number} startDay - Day of the month, 1 to 31
+ * @param {number} endDay - Day of the month, 1 to 31. Lower than startDay means the range crosses into the next month
+ * @param {Object|null} selectedCategory - Category object with categoryID and optional subcategoryID
+ * @returns {boolean}
+ */
+const validateRecurringSpendingForm = (quantity, startDay, endDay, selectedCategory) => {
+	if (!selectedCategory || !selectedCategory.categoryID) {
+		return false
+	}
+
+	return isDayOfMonth(startDay) && isDayOfMonth(endDay) && isValidExpenseAmount(quantity)
+}
 
 export {
 	validateLoginForm,
@@ -154,4 +178,5 @@ export {
 	validateRegisterMonthlyBalanceForm,
 	validateExpenseAmountAndDate,
 	validateAddExpenseForm,
+	validateRecurringSpendingForm,
 }

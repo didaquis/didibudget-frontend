@@ -3,7 +3,8 @@ import { MemoryRouter } from 'react-router'
 import { MockedProvider } from '@apollo/client/testing'
 
 import Dashboard from './Dashboard'
-import { GET_ALL_RECURRING_EXPENSE_SUGGESTIONS, GET_MONTH_TO_DATE_SPENDING } from '../../gql/queries/expenses'
+import { GET_MONTH_TO_DATE_SPENDING } from '../../gql/queries/expenses'
+import { GET_ALL_RECURRING_EXPENSE_SUGGESTIONS } from '../../gql/queries/recurringExpenseSuggestions'
 
 const monthMock = {
 	request: { query: GET_MONTH_TO_DATE_SPENDING },

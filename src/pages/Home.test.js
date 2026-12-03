@@ -5,7 +5,8 @@ import { InMemoryCache } from '@apollo/client'
 
 import Home from './Home'
 import { AuthContext } from '../AuthContext'
-import { GET_ALL_RECURRING_EXPENSE_SUGGESTIONS, GET_MONTH_TO_DATE_SPENDING } from '../gql/queries/expenses'
+import { GET_MONTH_TO_DATE_SPENDING } from '../gql/queries/expenses'
+import { GET_ALL_RECURRING_EXPENSE_SUGGESTIONS } from '../gql/queries/recurringExpenseSuggestions'
 
 const dashboardMocks = [
 	{

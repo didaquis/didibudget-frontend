@@ -1,0 +1,14 @@
+/* Same 44px tap target and dim colour as ButtonDelete, which sits right after it */
+.button-edit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px;
+	min-height: 44px;
+	color: rgba(255, 255, 255, 0.35);
+}
+
+.button-edit:hover,
+.button-edit:focus-visible {
+	color: var(--bs-info);
+}

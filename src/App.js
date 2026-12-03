@@ -29,6 +29,9 @@ const ExpenseAnalysis = lazy(() => import('./pages/Expenses/ExpenseAnalysis'))
 const YearlyExpenseOverview = lazy(() => import('./pages/Expenses/YearlyExpenseOverview'))
 const MonthlyExpenseOverview = lazy(() => import('./pages/Expenses/MonthlyExpenseOverview'))
 const SearchExpenses = lazy(() => import('./pages/Expenses/SearchExpenses'))
+const RecurringSpendingList = lazy(() => import('./pages/RecurringSpending/RecurringSpendingList'))
+const AddRecurringSpending = lazy(() => import('./pages/RecurringSpending/AddRecurringSpending'))
+const EditRecurringSpending = lazy(() => import('./pages/RecurringSpending/EditRecurringSpending'))
 
 
 export const App = () => {
@@ -135,6 +138,27 @@ export const App = () => {
 									<RequireAuth>
 										<LazyRoute>
 											<SearchExpenses />
+										</LazyRoute>
+									</RequireAuth>
+								} />
+								<Route path='/recurring-spending/list' element={
+									<RequireAuth>
+										<LazyRoute>
+											<RecurringSpendingList />
+										</LazyRoute>
+									</RequireAuth>
+								} />
+								<Route path='/recurring-spending/add' element={
+									<RequireAuth>
+										<LazyRoute>
+											<AddRecurringSpending />
+										</LazyRoute>
+									</RequireAuth>
+								} />
+								<Route path='/recurring-spending/edit/:uuid' element={
+									<RequireAuth>
+										<LazyRoute>
+											<EditRecurringSpending />
 										</LazyRoute>
 									</RequireAuth>
 								} />

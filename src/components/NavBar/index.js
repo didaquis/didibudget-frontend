@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router'
 import { Modal } from 'reactstrap'
 import {
 	BsList, BsXLg,
-	BsCartPlus, BsBarChart, BsListUl, BsCalendarEvent, BsCalendarRange, BsCalendar3, BsSearch,
+	BsCartPlus, BsBarChart, BsListUl, BsArrowRepeat, BsCalendarEvent, BsCalendarRange, BsCalendar3, BsSearch,
 	BsCashCoin, BsGraphUp, BsPiggyBank,
 	BsHouse, BsPeople, BsBoxArrowRight
 } from 'react-icons/bs'
@@ -21,6 +21,7 @@ const SPENDING = [
 	{ to: '/spending/add', label: 'Add spending', Icon: BsCartPlus },
 	{ to: '/spending/overview', label: 'Spending overview', Icon: BsBarChart },
 	{ to: '/spending/list', label: 'Spending list', Icon: BsListUl },
+	{ to: '/recurring-spending/list', label: 'Recurring spending', Icon: BsArrowRepeat },
 	{ to: '/spending/this-month', label: 'This month', Icon: BsCalendarEvent },
 	{ to: '/spending/last-12-months', label: 'Last 12 months', Icon: BsCalendarRange },
 	{ to: '/spending/month-by-month', label: 'Month by month', Icon: BsCalendar3 },
