@@ -96,14 +96,23 @@ describe('AddExpenseForm', () => {
 		expect(screen.getByText('Add a category to save.')).toBeVisible()
 	})
 
-	it('explains a zero amount under the button', async () => {
+	it('marks a zero amount as invalid', async () => {
+		const user = userEvent.setup()
+		renderForm()
+
+		await user.type(screen.getByLabelText(/Amount/), '0')
+
+		expect(screen.getByLabelText(/Amount/)).toHaveAccessibleDescription('Enter an amount above 0, with up to two decimals.')
+	})
+
+	it('asks to fix a zero amount under the button', async () => {
 		const user = userEvent.setup()
 		renderForm()
 
 		await user.type(screen.getByLabelText(/Amount/), '0')
 		await user.click(screen.getAllByRole('button', { name: /Taxes/ })[0])
 
-		expect(screen.getByText('Enter an amount above 0, with up to two decimals.')).toBeVisible()
+		expect(screen.getByText('Fix the amount to save.')).toBeVisible()
 	})
 
 	it('reports what was saved after a successful submission', async () => {

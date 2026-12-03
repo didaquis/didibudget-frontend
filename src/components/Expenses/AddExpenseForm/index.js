@@ -9,7 +9,7 @@ import { SubmitButtonHelper, describeMissingFields } from '../../SubmitButtonHel
 import { DateQuickSelector } from '../../DateQuickSelector'
 import { CategoryPicker } from '../CategoryPicker'
 
-import { validateAddExpenseForm } from '../../../utils/validations'
+import { isValidExpenseAmount, validateAddExpenseForm } from '../../../utils/validations'
 import { formatIsoDate, startOfDay } from '../../../utils/utils'
 
 import { REGISTER_EXPENSE } from '../../../gql/mutations/expenses'
@@ -17,10 +17,12 @@ import { formatAmount } from '../../../utils/currency'
 
 const startOfToday = () => startOfDay(new Date())
 
+const AMOUNT_ERROR_ID = 'addExpenseFormAmountError'
+
 const describeSpendingProblem = (amount, selected) => {
 	const missing = [amount === '' && 'an amount', !selected && 'a category'].filter(Boolean)
 
-	return describeMissingFields(missing, 'save') ?? 'Enter an amount above 0, with up to two decimals.'
+	return describeMissingFields(missing, 'save') ?? 'Fix the amount to save.'
 }
 
 export const AddExpenseForm = ({ categories, frequentCategories }) => {
@@ -36,6 +38,7 @@ export const AddExpenseForm = ({ categories, frequentCategories }) => {
 	const [registerExpense] = useMutation(REGISTER_EXPENSE)
 
 	const isValid = validateAddExpenseForm(amount, date, selected)
+	const isAmountInvalid = amount !== '' && !isValidExpenseAmount(amount)
 
 	useEffect(() => {
 		if (notice) {
@@ -95,17 +98,24 @@ export const AddExpenseForm = ({ categories, frequentCategories }) => {
 						ref={amountInputRef}
 						disabled={isDisabled}
 						inputMode="decimal"
-						className="form-control"
+						className={`form-control${isAmountInvalid ? ' is-invalid' : ''}`}
 						id="inputAmountAddExpenseForm"
 						placeholder="12.50"
 						type="number"
 						step="0.01"
+						min="0.01"
+						aria-invalid={isAmountInvalid}
+						aria-describedby={isAmountInvalid ? AMOUNT_ERROR_ID : undefined}
 						value={amount}
 						onChange={(event) => setAmount(event.target.value)}
 						required
 						autoFocus
 					/>
-					<small className="form-text text-white-50 d-block">Use decimal point as decimal separator. Negative numbers are not valid.</small>
+					{
+						isAmountInvalid
+							? <p id={AMOUNT_ERROR_ID} className="invalid-feedback d-block mb-0">Enter an amount above 0, with up to two decimals.</p>
+							: <small className="form-text text-white-50 d-block">Use decimal point as decimal separator. Negative numbers are not valid.</small>
+					}
 				</div>
 
 				<div className="mb-4" role="group" aria-labelledby="addExpenseFormDateLabel">
