@@ -13,7 +13,7 @@ const DAYS_OF_HISTORY = 90
 const NUMBER_OF_FREQUENT_CATEGORIES = 5
 
 /**
- * Loads what the recurring spending form needs. With a uuid it also loads the suggestion to edit:
+ * Loads what the spending suggestion form needs. With a uuid it also loads the suggestion to edit:
  * there is no query by uuid, and the whole list is short.
  */
 export const GetRecurringSpendingFormData = ({ uuid }) => {
@@ -43,7 +43,7 @@ export const GetRecurringSpendingFormData = ({ uuid }) => {
 	const suggestion = suggestions.data.getRecurringExpenseSuggestions.find(item => item.uuid === uuid)
 
 	if (!suggestion) {
-		return <EmptyState message="This recurring spending does not exist." />
+		return <EmptyState message="This spending suggestion does not exist." />
 	}
 
 	return <RecurringSpendingForm categories={categories.data.getExpenseCategory} frequentCategories={frequentCategories} suggestion={suggestion} />

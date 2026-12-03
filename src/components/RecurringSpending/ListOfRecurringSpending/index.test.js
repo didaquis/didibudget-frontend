@@ -46,7 +46,7 @@ const deleteMutation = {
 const renderList = ({ suggestions = [electricity, gym], refetch = vi.fn(), state = null, mocks = [] } = {}) => {
 	render(
 		<MockedProvider mocks={mocks}>
-			<MemoryRouter initialEntries={[{ pathname: '/recurring-spending/list', state }]}>
+			<MemoryRouter initialEntries={[{ pathname: '/spending-suggestion/list', state }]}>
 				<ListOfRecurringSpending suggestions={suggestions} refetch={refetch} />
 			</MemoryRouter>
 		</MockedProvider>
@@ -58,7 +58,7 @@ const getRow = (name) => {
 }
 
 describe('ListOfRecurringSpending', () => {
-	it('shows the name, days and amount of each recurring spending', () => {
+	it('shows the name, days and amount of each spending suggestion', () => {
 		renderList()
 
 		const row = getRow('Home › Electricity bill')
@@ -66,13 +66,13 @@ describe('ListOfRecurringSpending', () => {
 		expect(row).toHaveTextContent('Days 1 to 5 · 50 €')
 	})
 
-	it('marks a paused recurring spending', () => {
+	it('marks a paused spending suggestion', () => {
 		renderList()
 
 		expect(getRow('Sport')).toHaveTextContent('Days 28 to 3 · 30 € · Paused')
 	})
 
-	it('does not mark an active recurring spending as paused', () => {
+	it('does not mark an active spending suggestion as paused', () => {
 		renderList()
 
 		expect(getRow('Home › Electricity bill')).not.toHaveTextContent('Paused')
@@ -83,16 +83,16 @@ describe('ListOfRecurringSpending', () => {
 
 		const row = within(getRow('Home › Electricity bill'))
 
-		expect(row.getByRole('link', { name: 'Edit Home › Electricity bill, 50\u00a0€' })).toHaveAttribute('href', '/recurring-spending/edit/suggestion-uuid-1')
+		expect(row.getByRole('link', { name: 'Edit Home › Electricity bill, 50\u00a0€' })).toHaveAttribute('href', '/spending-suggestion/edit/suggestion-uuid-1')
 	})
 
 	it('links to the add screen', () => {
 		renderList()
 
-		expect(screen.getByRole('link', { name: 'Add recurring spending' })).toHaveAttribute('href', '/recurring-spending/add')
+		expect(screen.getByRole('link', { name: 'Add spending suggestion' })).toHaveAttribute('href', '/spending-suggestion/add')
 	})
 
-	it('reloads the list after deleting a recurring spending', async () => {
+	it('reloads the list after deleting a spending suggestion', async () => {
 		const user = userEvent.setup()
 		const refetch = vi.fn()
 		renderList({ refetch, mocks: [deleteMutation] })
@@ -106,7 +106,13 @@ describe('ListOfRecurringSpending', () => {
 	it('says there is nothing yet when the list is empty', () => {
 		renderList({ suggestions: [] })
 
-		expect(screen.getByText('No recurring spending yet.')).toBeVisible()
+		expect(screen.getByText('No spending suggestions yet.')).toBeVisible()
+	})
+
+	it('explains that suggestions log no spending until saved on the dashboard', () => {
+		renderList()
+
+		expect(screen.getByText('Each suggestion shows on the dashboard on its days. No spending is logged until you tap Save there.')).toBeVisible()
 	})
 
 	it('shows the notice passed by the form after saving', () => {

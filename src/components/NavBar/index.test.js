@@ -47,7 +47,7 @@ describe('NavBar', () => {
 		['Spending', 'Add spending', '/spending/add'],
 		['Spending', 'Spending overview', '/spending/overview'],
 		['Spending', 'Spending list', '/spending/list'],
-		['Spending', 'Recurring spending', '/recurring-spending/list'],
+		['Spending', 'Spending suggestions', '/spending-suggestion/list'],
 		['Spending', 'This month', '/spending/this-month'],
 		['Spending', 'Last 12 months', '/spending/last-12-months'],
 		['Spending', 'Month by month', '/spending/month-by-month'],

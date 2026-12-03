@@ -16,10 +16,14 @@ describe('formatDayRange', () => {
 
 describe('describeDayRange', () => {
 	test('describes a single day', () => {
-		expect(describeDayRange(15, 15)).toBe('Shows on day 15.')
+		expect(describeDayRange(15, 15)).toBe('Suggested on the dashboard on day 15.')
 	})
 
 	test('describes a range within the month', () => {
-		expect(describeDayRange(1, 5)).toBe('Shows from day 1 to day 5.')
+		expect(describeDayRange(1, 5)).toBe('Suggested on the dashboard from day 1 to day 5.')
+	})
+
+	test('describes the whole month as every day', () => {
+		expect(describeDayRange(1, 31)).toBe('Suggested on the dashboard every day.')
 	})
 })

@@ -124,7 +124,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 		}
 
 		saveSuggestion({ variables }).then(() => {
-			const message = `${formatAmount(quantity.toFixed(2))} · ${selected.label}`
+			const message = `Suggestion saved: ${formatAmount(quantity.toFixed(2))} · ${selected.label}`
 			navigate(RECURRING_SPENDING_LIST_PATH, { state: { notice: { id: Date.now(), message } } })
 		}).catch(e => {
 			setError(e.message)
@@ -166,6 +166,15 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					}
 				</div>
 
+				{
+					isEditing && (
+						<div className="mb-4">
+							<ToggleButton text="Suggest on the dashboard" onToggle={setIsActive} isOnByDefault={initial.isActive} isDisabled={isDisabled} />
+							<small className="form-text text-white-50 d-block">{isActive ? 'Turn it off to pause it.' : 'Paused. It is not suggested on the dashboard.'}</small>
+						</div>
+					)
+				}
+
 				<div className="mb-4" role="group" aria-labelledby="recurringSpendingFormCategoryLabel">
 					<p id="recurringSpendingFormCategoryLabel" className="text-light mb-1">Category <span className="text-danger">*</span></p>
 					<CategoryPicker
@@ -176,13 +185,8 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					/>
 				</div>
 
-				<div className="mb-4">
-					<ToggleButton text="Active" onToggle={setIsActive} isOnByDefault={initial.isActive} isDisabled={isDisabled} />
-					<small className="form-text text-white-50 d-block">Paused recurring spending is not suggested on the dashboard.</small>
-				</div>
-
 				<div>
-					<SubmitButton disabled={isDisabled || !isValid || !isChanged}>{isEditing ? 'Save changes' : 'Save recurring spending'}</SubmitButton>
+					<SubmitButton disabled={isDisabled || !isValid || !isChanged}>{isEditing ? 'Save changes' : 'Save suggestion'}</SubmitButton>
 					{
 						isValid && !isChanged
 							? <small className="d-block text-white-50 mt-1">Change a field to save.</small>

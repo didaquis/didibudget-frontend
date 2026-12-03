@@ -23,7 +23,7 @@ const mocks = [
 ]
 
 describe('GetRecurringSpendingFormData', () => {
-	it('says the recurring spending does not exist when its uuid is unknown', async () => {
+	it('says the spending suggestion does not exist when its uuid is unknown', async () => {
 		render(
 			<MockedProvider mocks={mocks}>
 				<MemoryRouter>
@@ -32,6 +32,6 @@ describe('GetRecurringSpendingFormData', () => {
 			</MockedProvider>
 		)
 
-		expect(await screen.findByText('This recurring spending does not exist.')).toBeVisible()
+		expect(await screen.findByText('This spending suggestion does not exist.')).toBeVisible()
 	})
 })

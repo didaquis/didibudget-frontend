@@ -285,7 +285,37 @@ describe('CategoryPicker', () => {
 
 		await user.click(screen.getByRole('button', { name: 'Change' }))
 
-		expect(screen.getByRole('button', { name: /Private vehicles › Fuel/ })).not.toHaveClass('btn-info')
+		expect(screen.getByRole('button', { name: /^Private vehicles › Fuel/ })).not.toHaveClass('btn-info')
+	})
+
+	it('moves focus to the search after change is pressed', async () => {
+		const user = userEvent.setup()
+		const StatefulPicker = () => {
+			const [selected, setSelected] = useState({ categoryID: 'category-id-2', subcategoryID: null })
+
+			return <CategoryPicker categories={categories} frequentCategories={frequentCategories} selected={selected} onSelect={setSelected} />
+		}
+		render(<StatefulPicker />)
+
+		await user.click(screen.getByRole('button', { name: 'Change' }))
+
+		expect(screen.getByLabelText('Search categories')).toHaveFocus()
+	})
+
+	it('offers to keep the category it had before change was pressed', async () => {
+		const user = userEvent.setup()
+		const StatefulPicker = () => {
+			const [selected, setSelected] = useState({ categoryID: 'category-id-2', subcategoryID: null })
+
+			return <CategoryPicker categories={categories} frequentCategories={frequentCategories} selected={selected} onSelect={setSelected} />
+		}
+		render(<StatefulPicker />)
+		await user.click(screen.getByRole('button', { name: 'Change' }))
+
+		await user.click(screen.getByRole('button', { name: /^Keep Taxes/ }))
+
+		expect(screen.getByRole('button', { name: 'Change' })).toBeVisible()
+		expect(screen.getByText(/Taxes/)).toBeVisible()
 	})
 
 	it('reports the leaf when a subcategory is chosen from the accordion', async () => {

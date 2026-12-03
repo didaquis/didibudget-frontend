@@ -141,21 +141,21 @@ export const App = () => {
 										</LazyRoute>
 									</RequireAuth>
 								} />
-								<Route path='/recurring-spending/list' element={
+								<Route path='/spending-suggestion/list' element={
 									<RequireAuth>
 										<LazyRoute>
 											<RecurringSpendingList />
 										</LazyRoute>
 									</RequireAuth>
 								} />
-								<Route path='/recurring-spending/add' element={
+								<Route path='/spending-suggestion/add' element={
 									<RequireAuth>
 										<LazyRoute>
 											<AddRecurringSpending />
 										</LazyRoute>
 									</RequireAuth>
 								} />
-								<Route path='/recurring-spending/edit/:uuid' element={
+								<Route path='/spending-suggestion/edit/:uuid' element={
 									<RequireAuth>
 										<LazyRoute>
 											<EditRecurringSpending />

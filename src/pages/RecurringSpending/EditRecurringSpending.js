@@ -9,7 +9,7 @@ const EditRecurringSpending = () => {
 
 	return (
 		<Fragment>
-			<PageTitle text='Edit recurring spending' />
+			<PageTitle text='Edit spending suggestion' />
 			<GetRecurringSpendingFormData key={uuid} uuid={uuid} />
 		</Fragment>
 	)

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import PropTypes from 'prop-types'
 import { BsFillCaretDownFill, BsFillCaretUpFill, BsX } from 'react-icons/bs'
 
@@ -14,6 +14,7 @@ export const CategoryPicker = ({ categories, frequentCategories, selected, onSel
 	const [filterText, setFilterText] = useState('')
 	const [expandedItems, setExpandedItems] = useState({})
 	const [isTreeShown, setIsTreeShown] = useState(false)
+	const [previousLeaf, setPreviousLeaf] = useState(null)
 	const filterInput = useRef(null)
 
 	const leaves = useMemo(() => flattenCategories(categories), [categories])
@@ -34,28 +35,67 @@ export const CategoryPicker = ({ categories, frequentCategories, selected, onSel
 	const chooseLeaf = (leaf) => {
 		setIsTreeShown(false)
 		setFilterText('')
+		setPreviousLeaf(null)
 		onSelect(leaf)
 	}
 
+	const describeLeaf = (leaf) => {
+		const knownLeaf = leaves.find(candidate => isSameLeaf(candidate, leaf))
+
+		return {
+			label: leaf.label ?? knownLeaf?.label ?? 'Unknown category',
+			emojis: leaf.emojis ?? knownLeaf?.emojis ?? []
+		}
+	}
+
+	const changeLeaf = () => {
+		setPreviousLeaf(selected)
+		onSelect(null)
+	}
+
+	useEffect(() => {
+		if (!selected && previousLeaf) {
+			filterInput.current?.focus()
+		}
+	}, [selected, previousLeaf])
+
 	if (selected) {
-		const selectedLeaf = leaves.find(leaf => isSameLeaf(leaf, selected))
-		const label = selected.label ?? selectedLeaf?.label ?? 'Unknown category'
-		const emojis = selected.emojis ?? selectedLeaf?.emojis ?? []
+		const { label, emojis } = describeLeaf(selected)
 
 		return (
 			<div className="d-flex align-items-center justify-content-between border border-info rounded p-2">
 				<span className="text-light">
 					{label} <EmojiListFromCategoryOrSubcategory emojis={emojis} />
 				</span>
-				<button type="button" className="btn btn-sm btn-outline-info" onClick={() => onSelect(null)}>Change</button>
+				<button type="button" className="btn btn-sm btn-outline-info" onClick={changeLeaf}>Change</button>
 			</div>
 		)
 	}
+
+	const previous = previousLeaf && describeLeaf(previousLeaf)
 
 	const filteredLeaves = filterLeaves(leaves, filterText)
 
 	return (
 		<div className="category-picker">
+			{
+				previous && (
+					<div className="d-flex align-items-center justify-content-between border border-info rounded p-2 mb-3">
+						<span className="text-light">
+							{previous.label} <EmojiListFromCategoryOrSubcategory emojis={previous.emojis} />
+						</span>
+						<button
+							type="button"
+							className="btn btn-sm btn-outline-info"
+							aria-label={`Keep ${previous.label}`}
+							onClick={() => chooseLeaf(previousLeaf)}
+						>
+							Keep
+						</button>
+					</div>
+				)
+			}
+
 			<div className="input-group mb-3">
 				<input
 					id="categoryPickerFilter"

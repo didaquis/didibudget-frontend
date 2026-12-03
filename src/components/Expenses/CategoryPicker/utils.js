@@ -55,7 +55,7 @@ export const isSameLeaf = (leaf, selected) => {
 
 /**
  * Builds a leaf from a record that already carries the category and subcategory names,
- * such as a most used category or a recurring spending
+ * such as a most used category or a spending suggestion
  */
 export const buildLeafFromNames = (record) => {
 	if (!record.subcategory) {
