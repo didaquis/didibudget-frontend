@@ -4,7 +4,7 @@ import { useMutation } from '@apollo/client'
 import { ErrorAlert } from '../../ErrorAlert'
 import { SuccessToast } from '../../SuccessToast'
 import { SubmitButton } from '../../SubmitButton'
-import { SubmitButtonHelper } from '../../SubmitButtonHelper'
+import { SubmitButtonHelper, describeMissingFields } from '../../SubmitButtonHelper'
 
 import { useInputValue } from '../../../hooks/useInputValue'
 import { validateRegisterMonthlyBalanceForm } from '../../../utils/validations'
@@ -13,6 +13,10 @@ import { getLastFiveYearsFrom } from '../utils'
 
 import { REGISTER_MONTHLY_BALANCE } from '../../../gql/mutations/monthlyBalances'
 import { formatAmount } from '../../../utils/currency'
+
+const describeBalanceProblem = (balance) => {
+	return balance === '' ? describeMissingFields(['a balance'], 'save') : 'Use up to two decimals.'
+}
 
 export const RegisterMonthlyBalanceForm = () => {
 	const currentYear = new Date().getFullYear()
@@ -119,7 +123,7 @@ export const RegisterMonthlyBalanceForm = () => {
 
 					<div className="mt-2">
 						<SubmitButton disabled={isDisabled || !isValid}>Save monthly balance</SubmitButton>
-						<SubmitButtonHelper mustShowHelper={!isValid}></SubmitButtonHelper>
+						<SubmitButtonHelper message={isValid ? null : describeBalanceProblem(balance)} />
 						{
 							error && <ErrorAlert errorMessage={error} variant="form" />
 						}

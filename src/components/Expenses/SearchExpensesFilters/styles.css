@@ -3,11 +3,6 @@
 	cursor: pointer;
 }
 
-/* Bootstrap's invalid red is under 4.5:1 on the dark card */
-.search-expenses-filters .invalid-feedback {
-	color: #ea868f;
-}
-
 /* The clear button is a third segment of the date picker, matching its calendar button */
 .search-expenses-filters .date-field-clearable .rw-widget-picker {
 	border-top-right-radius: 0;

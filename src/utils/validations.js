@@ -172,7 +172,26 @@ const validateRecurringSpendingForm = (quantity, startDay, endDay, selectedCateg
 	return isDayOfMonth(startDay) && isDayOfMonth(endDay) && startDay <= endDay && isValidExpenseAmount(quantity)
 }
 
+/**
+ * @param {string} email
+ * @returns {boolean}
+ */
+const isValidEmail = (email) => {
+	return regexEmail.test(email)
+}
+
+/**
+ * @param {string} password
+ * @returns {boolean}
+ */
+const isValidPassword = (password) => {
+	return regexPassword.test(password)
+}
+
 export {
+	isValidEmail,
+	isValidPassword,
+	isValidExpenseAmount,
 	validateLoginForm,
 	validateRegisterForm,
 	validateRegisterMonthlyBalanceForm,

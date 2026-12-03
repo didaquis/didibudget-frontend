@@ -161,6 +161,26 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.getByRole('button', { name: 'Save suggestion' })).toBeDisabled()
 		})
 
+		it('names the empty fields under the button', async () => {
+			const user = userEvent.setup()
+			renderForm()
+
+			expect(screen.getByText('Add an amount and a category to save.')).toBeVisible()
+
+			await user.type(screen.getByLabelText(/Amount/), '12.40')
+
+			expect(screen.getByText('Add a category to save.')).toBeVisible()
+		})
+
+		it('marks a zero amount as invalid', async () => {
+			const user = userEvent.setup()
+			renderForm()
+
+			await user.type(screen.getByLabelText(/Amount/), '0')
+
+			expect(screen.getByLabelText(/Amount/)).toHaveAccessibleDescription('Enter an amount above 0, with up to two decimals.')
+		})
+
 		it('does not offer pausing', () => {
 			renderForm()
 
@@ -217,6 +237,12 @@ describe('RecurringSpendingForm', () => {
 			await user.click(screen.getByRole('switch', { name: 'Suggest on the dashboard' }))
 
 			expect(screen.getByText('Paused. It is not suggested on the dashboard.')).toBeVisible()
+		})
+
+		it('says when a paused spending suggestion would be suggested', () => {
+			renderForm({ suggestionToEdit: { ...suggestion, isActive: false } })
+
+			expect(screen.getByText('When on, it is suggested from day 1 to day 5.')).toBeVisible()
 		})
 
 		it('keeps saving disabled until a field changes', () => {

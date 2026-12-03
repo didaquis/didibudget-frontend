@@ -78,6 +78,21 @@ const renderForm = (mocks = [successfulMutation]) => {
 }
 
 describe('RegisterMonthlyBalanceForm', () => {
+	it('asks for a balance under the button', () => {
+		renderForm()
+
+		expect(screen.getByText('Add a balance to save.')).toBeVisible()
+	})
+
+	it('asks for two decimals at most', async () => {
+		const user = userEvent.setup()
+		renderForm()
+
+		await user.type(screen.getByLabelText(/Balance/), '12.345')
+
+		expect(screen.getByText('Use up to two decimals.')).toBeVisible()
+	})
+
 	it('reports the saved balance and month after a successful submission', async () => {
 		const user = userEvent.setup()
 		renderForm()

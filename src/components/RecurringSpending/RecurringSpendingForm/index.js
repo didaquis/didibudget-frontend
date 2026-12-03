@@ -5,18 +5,16 @@ import { Link, useNavigate } from 'react-router'
 
 import { ErrorAlert } from '../../ErrorAlert'
 import { SubmitButton } from '../../SubmitButton'
-import { SubmitButtonHelper } from '../../SubmitButtonHelper'
+import { SubmitButtonHelper, describeMissingFields } from '../../SubmitButtonHelper'
 import { ToggleButton } from '../../ToggleButton'
 import { CategoryPicker } from '../../Expenses/CategoryPicker'
 import { buildLeafFromNames, isSameLeaf } from '../../Expenses/CategoryPicker/utils'
 
 import { REGISTER_RECURRING_EXPENSE_SUGGESTION, UPDATE_RECURRING_EXPENSE_SUGGESTION } from '../../../gql/mutations/recurringExpenseSuggestions'
-import { validateRecurringSpendingForm } from '../../../utils/validations'
+import { isValidExpenseAmount, validateRecurringSpendingForm } from '../../../utils/validations'
 import { formatAmount } from '../../../utils/currency'
 import { getLocalDay } from '../../../utils/utils'
 import { describeDayRange, RECURRING_SPENDING_LIST_PATH } from '../utils'
-
-import './styles.css'
 
 const DAYS_OF_MONTH = Array.from({ length: 31 }, (_, index) => index + 1)
 
@@ -45,6 +43,24 @@ const hasChanged = (initial, current) => {
 }
 
 const DAY_RANGE_ERROR_ID = 'recurringSpendingFormDayRangeError'
+const AMOUNT_ERROR_ID = 'recurringSpendingFormAmountError'
+
+const describeSuggestionProblem = ({ amount, selected, isAmountInvalid, isDayRangeInvalid, isChanged }) => {
+	const missing = [amount === '' && 'an amount', !selected && 'a category'].filter(Boolean)
+	if (missing.length > 0) {
+		return describeMissingFields(missing, 'save')
+	}
+
+	if (isAmountInvalid) {
+		return 'Fix the amount to save.'
+	}
+
+	if (isDayRangeInvalid) {
+		return 'Fix the days to save.'
+	}
+
+	return isChanged ? null : 'Change a field to save.'
+}
 
 const DaySelect = ({ id, label, value, disabled, isInvalid = false, onChange }) => {
 	return (
@@ -93,6 +109,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 
 	const isValid = validateRecurringSpendingForm(amount, startDay, endDay, selected)
 	const isDayRangeInvalid = startDay > endDay
+	const isAmountInvalid = amount !== '' && !isValidExpenseAmount(amount)
 
 	const changeStartDay = (day) => {
 		setStartDay(day)
@@ -141,20 +158,27 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					<input
 						disabled={isDisabled}
 						inputMode="decimal"
-						className="form-control"
+						className={`form-control${isAmountInvalid ? ' is-invalid' : ''}`}
 						id="inputAmountRecurringSpendingForm"
 						placeholder="12.50"
 						type="number"
 						step="0.01"
+						min="0.01"
+						aria-invalid={isAmountInvalid}
+						aria-describedby={isAmountInvalid ? AMOUNT_ERROR_ID : undefined}
 						value={amount}
 						onChange={(event) => setAmount(event.target.value)}
 						required
 						autoFocus={!isEditing}
 					/>
-					<small className="form-text text-white-50 d-block">Use decimal point as decimal separator. Negative numbers are not valid.</small>
+					{
+						isAmountInvalid
+							? <p id={AMOUNT_ERROR_ID} className="invalid-feedback d-block mb-0">Enter an amount above 0, with up to two decimals.</p>
+							: <small className="form-text text-white-50 d-block">Use decimal point as decimal separator. Negative numbers are not valid.</small>
+					}
 				</div>
 
-				<div className="recurring-spending-days mb-4">
+				<div className="mb-4">
 					<div className="row g-3">
 						<DaySelect id="selectStartDayRecurringSpendingForm" label="First day" value={startDay} disabled={isDisabled} onChange={changeStartDay} />
 						<DaySelect id="selectEndDayRecurringSpendingForm" label="Last day" value={endDay} disabled={isDisabled} isInvalid={isDayRangeInvalid} onChange={setEndDay} />
@@ -162,7 +186,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					{
 						isDayRangeInvalid
 							? <p id={DAY_RANGE_ERROR_ID} className="invalid-feedback d-block mb-0">Last day can&apos;t be before first day.</p>
-							: <small className="form-text text-white-50 d-block">{describeDayRange(startDay, endDay)}</small>
+							: <small className="form-text text-white-50 d-block">{describeDayRange(startDay, endDay, isActive)}</small>
 					}
 				</div>
 
@@ -187,11 +211,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 
 				<div>
 					<SubmitButton disabled={isDisabled || !isValid || !isChanged}>{isEditing ? 'Save changes' : 'Save suggestion'}</SubmitButton>
-					{
-						isValid && !isChanged
-							? <small className="d-block text-white-50 mt-1">Change a field to save.</small>
-							: <SubmitButtonHelper mustShowHelper={!isValid} />
-					}
+					<SubmitButtonHelper message={describeSuggestionProblem({ amount, selected, isAmountInvalid, isDayRangeInvalid, isChanged })} />
 				</div>
 
 				{

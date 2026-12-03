@@ -5,7 +5,7 @@ import { useMutation } from '@apollo/client'
 import { ErrorAlert } from '../../ErrorAlert'
 import { SuccessToast } from '../../SuccessToast'
 import { SubmitButton } from '../../SubmitButton'
-import { SubmitButtonHelper } from '../../SubmitButtonHelper'
+import { SubmitButtonHelper, describeMissingFields } from '../../SubmitButtonHelper'
 import { DateQuickSelector } from '../../DateQuickSelector'
 import { CategoryPicker } from '../CategoryPicker'
 
@@ -16,6 +16,12 @@ import { REGISTER_EXPENSE } from '../../../gql/mutations/expenses'
 import { formatAmount } from '../../../utils/currency'
 
 const startOfToday = () => startOfDay(new Date())
+
+const describeSpendingProblem = (amount, selected) => {
+	const missing = [amount === '' && 'an amount', !selected && 'a category'].filter(Boolean)
+
+	return describeMissingFields(missing, 'save') ?? 'Enter an amount above 0, with up to two decimals.'
+}
 
 export const AddExpenseForm = ({ categories, frequentCategories }) => {
 	const [isDisabled, setIsDisabled] = useState(false)
@@ -119,7 +125,7 @@ export const AddExpenseForm = ({ categories, frequentCategories }) => {
 
 				<div>
 					<SubmitButton disabled={isDisabled || !isValid}>Save spending</SubmitButton>
-					<SubmitButtonHelper mustShowHelper={!isValid} />
+					<SubmitButtonHelper message={isValid ? null : describeSpendingProblem(amount, selected)} />
 				</div>
 			</form>
 		</div>

@@ -85,6 +85,27 @@ describe('AddExpenseForm', () => {
 		expect(screen.getByRole('button', { name: 'Save spending' })).toBeEnabled()
 	})
 
+	it('names the empty fields under the button', async () => {
+		const user = userEvent.setup()
+		renderForm()
+
+		expect(screen.getByText('Add an amount and a category to save.')).toBeVisible()
+
+		await user.type(screen.getByLabelText(/Amount/), '12.40')
+
+		expect(screen.getByText('Add a category to save.')).toBeVisible()
+	})
+
+	it('explains a zero amount under the button', async () => {
+		const user = userEvent.setup()
+		renderForm()
+
+		await user.type(screen.getByLabelText(/Amount/), '0')
+		await user.click(screen.getAllByRole('button', { name: /Taxes/ })[0])
+
+		expect(screen.getByText('Enter an amount above 0, with up to two decimals.')).toBeVisible()
+	})
+
 	it('reports what was saved after a successful submission', async () => {
 		const user = userEvent.setup()
 		renderForm()
