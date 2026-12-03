@@ -57,7 +57,7 @@ export const RegisterMonthlyBalanceForm = () => {
 
 		registerMonthlyBalance({ variables }).then(() => {
 			noticeIdRef.current += 1
-			setNotice({ id: noticeIdRef.current, message: `${formatAmount(savedBalance.toFixed(2))} · ${formatMonth({ year: savedYear, month: savedMonth })}` })
+			setNotice({ id: noticeIdRef.current, message: `${formatAmount(savedBalance)} · ${formatMonth({ year: savedYear, month: savedMonth })}` })
 			setBalance('')
 			setIsDisabled(false)
 		}).catch(e => {

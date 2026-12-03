@@ -52,13 +52,13 @@ describe('GetMonthToDateSpending', () => {
 		const { variableMatcher, ...mockWithoutMatcher } = monthMock
 		renderWithMocks([{ ...mockWithoutMatcher, request: { ...monthMock.request, variables: { startDate: '2026-03-01', endDate: '2026-03-01' } } }])
 
-		expect(await screen.findByText('342.3 €')).toBeVisible()
+		expect(await screen.findByText('342.30 €')).toBeVisible()
 	})
 
 	it('adds up everything recorded this month, savings and investments included', async () => {
 		renderWithMocks([monthMock])
 
-		expect(await screen.findByText('342.3 €')).toBeVisible()
+		expect(await screen.findByText('342.30 €')).toBeVisible()
 		expect(screen.queryByText(/Put aside/)).not.toBeInTheDocument()
 	})
 
@@ -67,7 +67,7 @@ describe('GetMonthToDateSpending', () => {
 		const result = vi.fn(() => monthMock.result)
 		renderWithMocks([{ ...monthMock, result, maxUsageCount: Number.POSITIVE_INFINITY }])
 
-		await screen.findByText('342.3 €')
+		await screen.findByText('342.30 €')
 		await new Promise(resolve => setTimeout(resolve, 50))
 
 		expect(result).toHaveBeenCalledTimes(1)

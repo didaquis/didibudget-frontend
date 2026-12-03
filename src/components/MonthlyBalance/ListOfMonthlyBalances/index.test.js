@@ -36,7 +36,7 @@ describe('ListOfMonthlyBalances', () => {
 	it('names the delete button after the month and the amount', () => {
 		renderList()
 
-		expect(within(screen.getByRole('table')).getByRole('button', { name: 'Delete January 2026, 1234.5\u00a0€' })).toBeVisible()
+		expect(within(screen.getByRole('table')).getByRole('button', { name: 'Delete January 2026, 1234.50\u00a0€' })).toBeVisible()
 	})
 
 	// The desktop table and the phone list are both rendered, and Bootstrap
@@ -47,7 +47,7 @@ describe('ListOfMonthlyBalances', () => {
 		const item = within(screen.getByRole('listitem'))
 
 		expect(item.getByText('January 2026')).toBeVisible()
-		expect(item.getByText('1234.5 €')).toBeVisible()
-		expect(item.getByRole('button', { name: 'Delete January 2026, 1234.5\u00a0€' })).toBeVisible()
+		expect(item.getByText('1234.50 €')).toBeVisible()
+		expect(item.getByRole('button', { name: 'Delete January 2026, 1234.50\u00a0€' })).toBeVisible()
 	})
 })

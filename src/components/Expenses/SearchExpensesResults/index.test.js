@@ -77,7 +77,7 @@ describe('SearchExpensesResults', () => {
 	it('should display the total amount and the number of spends', () => {
 		render(<SearchExpensesResults searchResult={searchResult} categories={categories} onChangePage={vi.fn()} />)
 
-		expect(screen.getByText('1284.6 €')).toBeVisible()
+		expect(screen.getByText('1284.60 €')).toBeVisible()
 		expect(screen.getByText('37 spends')).toBeVisible()
 	})
 
@@ -88,8 +88,8 @@ describe('SearchExpensesResults', () => {
 		const items = within(summary).getAllByRole('listitem')
 
 		expect(items).toHaveLength(2)
-		expect(items[0]).toHaveTextContent(/^Private vehicles › Fuel18 spends612\.4 €$/)
-		expect(items[1]).toHaveTextContent(/^Groceries, personal care products19 spends672\.2 €$/)
+		expect(items[0]).toHaveTextContent(/^Private vehicles › Fuel18 spends612\.40 €$/)
+		expect(items[1]).toHaveTextContent(/^Groceries, personal care products19 spends672\.20 €$/)
 	})
 
 	it('should label a single spend in the singular', () => {
@@ -111,7 +111,7 @@ describe('SearchExpensesResults', () => {
 		render(<SearchExpensesResults searchResult={searchResult} categories={categories} onChangePage={vi.fn()} />)
 
 		expect(screen.getAllByText('2026-02-01')).toHaveLength(2)
-		expect(screen.getByText('64.2 €')).toBeVisible()
+		expect(screen.getByText('64.20 €')).toBeVisible()
 		expect(screen.getByText('23.15 €')).toBeVisible()
 	})
 

@@ -11,7 +11,7 @@ describe('MonthToDateSpending', () => {
 		renderMonthToDateSpending({ spent: 412.3 })
 
 		expect(screen.getByText('Spent in October')).toBeVisible()
-		expect(screen.getByText('412.3 €')).toBeVisible()
+		expect(screen.getByText('412.30 €')).toBeVisible()
 	})
 
 	it('only shows the figures, without leading anywhere', () => {

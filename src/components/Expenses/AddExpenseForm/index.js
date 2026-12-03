@@ -58,7 +58,7 @@ export const AddExpenseForm = ({ categories, frequentCategories }) => {
 
 		registerExpense({ variables }).then(() => {
 			noticeIdRef.current += 1
-			setNotice({ id: noticeIdRef.current, message: `${formatAmount(quantity.toFixed(2))} · ${label}` })
+			setNotice({ id: noticeIdRef.current, message: `${formatAmount(quantity)} · ${label}` })
 			setAmount('')
 			setDate(startOfToday())
 			setSelected(null)

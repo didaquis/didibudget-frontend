@@ -124,7 +124,7 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 		}
 
 		saveSuggestion({ variables }).then(() => {
-			const message = `Suggestion saved: ${formatAmount(quantity.toFixed(2))} · ${selected.label}`
+			const message = `Suggestion saved: ${formatAmount(quantity)} · ${selected.label}`
 			navigate(RECURRING_SPENDING_LIST_PATH, { state: { notice: { id: Date.now(), message } } })
 		}).catch(e => {
 			setError(e.message)

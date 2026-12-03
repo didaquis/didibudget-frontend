@@ -14,11 +14,28 @@ const currencySymbol = (currencyISO = 'EUR') => {
 }
 
 /**
- * Join an amount and its currency symbol with a non-breaking space (e.g., 12.5, 'EUR' -> '12.5 €').
- * @param {number|string} amount - The amount, already formatted as it must be shown.
+ * Show a whole amount without decimals and any other amount with two (e.g., 30 -> '30', 1.1 -> '1.10').
+ * Leaves a value that is not a number as it is.
+ * @param {number|string} amount
+ * @returns {number|string}
+ */
+const formatQuantity = (amount) => {
+	const number = Number(amount)
+	if (amount === '' || amount === null || amount === undefined || !Number.isFinite(number)) {
+		return amount
+	}
+
+	const rounded = Math.round(number * 100) / 100
+
+	return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(2)
+}
+
+/**
+ * Join an amount and its currency symbol with a non-breaking space (e.g., 12.5, 'EUR' -> '12.50 €').
+ * @param {number|string} amount - Whole amounts show no decimals, any other shows two.
  * @param {string} [currencyISO='EUR'] - An ISO 4217 currency code.
  * @returns {string} The amount followed by the currency symbol.
  */
-const formatAmount = (amount, currencyISO = 'EUR') => `${amount}\u00a0${currencySymbol(currencyISO)}`
+const formatAmount = (amount, currencyISO = 'EUR') => `${formatQuantity(amount)}\u00a0${currencySymbol(currencyISO)}`
 
 export { currencySymbol, formatAmount }
