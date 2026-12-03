@@ -156,12 +156,12 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 
 				<div className="recurring-spending-days mb-4">
 					<div className="row g-3">
-						<DaySelect id="selectStartDayRecurringSpendingForm" label="From day" value={startDay} disabled={isDisabled} onChange={changeStartDay} />
-						<DaySelect id="selectEndDayRecurringSpendingForm" label="To day" value={endDay} disabled={isDisabled} isInvalid={isDayRangeInvalid} onChange={setEndDay} />
+						<DaySelect id="selectStartDayRecurringSpendingForm" label="First day" value={startDay} disabled={isDisabled} onChange={changeStartDay} />
+						<DaySelect id="selectEndDayRecurringSpendingForm" label="Last day" value={endDay} disabled={isDisabled} isInvalid={isDayRangeInvalid} onChange={setEndDay} />
 					</div>
 					{
 						isDayRangeInvalid
-							? <p id={DAY_RANGE_ERROR_ID} className="invalid-feedback d-block mb-0">To day can&apos;t be before From day.</p>
+							? <p id={DAY_RANGE_ERROR_ID} className="invalid-feedback d-block mb-0">Last day can&apos;t be before first day.</p>
 							: <small className="form-text text-white-50 d-block">{describeDayRange(startDay, endDay)}</small>
 					}
 				</div>
@@ -198,8 +198,8 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					error && <ErrorAlert errorMessage={error} variant="form" />
 				}
 
-				<div className="d-grid d-md-block">
-					<Link to={RECURRING_SPENDING_LIST_PATH} className="btn btn-lg btn-link text-info">Cancel</Link>
+				<div className="d-grid d-md-block mt-2">
+					<Link to={RECURRING_SPENDING_LIST_PATH} className="btn btn-lg btn-link text-info text-decoration-none">Cancel</Link>
 				</div>
 			</form>
 		</div>

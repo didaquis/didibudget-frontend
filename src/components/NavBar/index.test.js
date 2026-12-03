@@ -47,12 +47,12 @@ describe('NavBar', () => {
 		['Spending', 'Add spending', '/spending/add'],
 		['Spending', 'Spending overview', '/spending/overview'],
 		['Spending', 'Spending list', '/spending/list'],
-		['Spending', 'Spending suggestions', '/spending-suggestion/list'],
 		['Spending', 'This month', '/spending/this-month'],
 		['Spending', 'Last 12 months', '/spending/last-12-months'],
 		['Spending', 'Month by month', '/spending/month-by-month'],
 		['Spending', 'Put aside', '/spending/put-aside'],
 		['Spending', 'Spending search', '/spending/search'],
+		['Spending', 'Spending suggestions', '/spending-suggestion/list'],
 		['Monthly balance', 'Add monthly balance', '/monthly-balance/add'],
 		['Monthly balance', 'Monthly balance overview', '/monthly-balance/overview'],
 		['Monthly balance', 'Monthly balances list', '/monthly-balance/list'],
@@ -65,6 +65,15 @@ describe('NavBar', () => {
 
 		const list = screen.getByRole('list', { name: group })
 		expect(within(list).getByRole('link', { name })).toHaveAttribute('href', href)
+	})
+
+	it('lists spending suggestions last in the spending group', async () => {
+		const { user } = renderNavBar()
+
+		await openTheMenu(user)
+
+		const links = within(screen.getByRole('list', { name: 'Spending' })).getAllByRole('link')
+		expect(links.at(-1)).toHaveAccessibleName('Spending suggestions')
 	})
 
 	it('lists user administration for an admin', async () => {

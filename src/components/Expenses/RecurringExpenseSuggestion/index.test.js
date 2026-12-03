@@ -46,7 +46,7 @@ describe('RecurringExpenseSuggestion', () => {
 	it('names the spending its save button would log', () => {
 		renderSuggestion()
 
-		expect(screen.getByRole('button', { name: 'Save Home › Mortgage, 40\u00a0€' })).toBeVisible()
+		expect(screen.getByRole('button', { name: 'Log Home › Mortgage, 40\u00a0€' })).toBeVisible()
 	})
 
 	it('logs the spending on today on the device calendar', async () => {
@@ -65,7 +65,7 @@ describe('RecurringExpenseSuggestion', () => {
 			result
 		}])
 
-		await user.click(screen.getByRole('button', { name: 'Save Home › Mortgage, 40\u00a0€' }))
+		await user.click(screen.getByRole('button', { name: 'Log Home › Mortgage, 40\u00a0€' }))
 
 		await waitFor(() => expect(result).toHaveBeenCalledTimes(1))
 	})

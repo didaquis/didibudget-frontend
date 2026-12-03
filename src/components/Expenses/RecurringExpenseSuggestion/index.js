@@ -50,7 +50,7 @@ export const RecurringExpenseSuggestion = ({ suggestion }) => {
 					<p className="mb-0">{name} <EmojiListFromCategoryOrSubcategory emojis={emojis} /></p>
 					<p className="mb-0 fs-5 text-nowrap">{amount}</p>
 				</div>
-				<button className="btn btn-lg btn-outline-info" disabled={isDisabled} onClick={onSubmit} aria-label={`Save ${name}, ${amount}`}>Save</button>
+				<button className="btn btn-lg btn-outline-info" disabled={isDisabled} onClick={onSubmit} aria-label={`Log ${name}, ${amount}`}>Log</button>
 			</div>
 			{
 				error && <p className="alert alert-danger py-3 text-center mt-2 mb-0" role="alert">{error}</p>

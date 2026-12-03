@@ -123,40 +123,40 @@ describe('RecurringSpendingForm', () => {
 			const user = userEvent.setup()
 			renderForm()
 
-			await user.selectOptions(screen.getByLabelText(/From day/), '1')
-			await user.selectOptions(screen.getByLabelText(/To day/), '5')
+			await user.selectOptions(screen.getByLabelText(/First day/), '1')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '5')
 
 			expect(screen.getByText('Suggested on the dashboard from day 1 to day 5.')).toBeVisible()
 		})
 
-		it('moves To day along when From day passes it', async () => {
+		it('moves Last day along when First day passes it', async () => {
 			const user = userEvent.setup()
 			renderForm()
 
-			await user.selectOptions(screen.getByLabelText(/To day/), '5')
-			await user.selectOptions(screen.getByLabelText(/From day/), '28')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '5')
+			await user.selectOptions(screen.getByLabelText(/First day/), '28')
 
-			expect(screen.getByLabelText(/To day/)).toHaveValue('28')
+			expect(screen.getByLabelText(/Last day/)).toHaveValue('28')
 		})
 
-		it('marks To day as invalid when it is before From day', async () => {
+		it('marks Last day as invalid when it is before First day', async () => {
 			const user = userEvent.setup()
 			renderForm()
 
-			await user.selectOptions(screen.getByLabelText(/From day/), '28')
-			await user.selectOptions(screen.getByLabelText(/To day/), '3')
+			await user.selectOptions(screen.getByLabelText(/First day/), '28')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '3')
 
-			expect(screen.getByLabelText(/To day/)).toHaveAccessibleDescription('To day can\'t be before From day.')
+			expect(screen.getByLabelText(/Last day/)).toHaveAccessibleDescription('Last day can\'t be before first day.')
 		})
 
-		it('keeps saving disabled when To day is before From day', async () => {
+		it('keeps saving disabled when Last day is before First day', async () => {
 			const user = userEvent.setup()
 			renderForm()
 
 			await user.type(screen.getByLabelText(/Amount/), '12.40')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
-			await user.selectOptions(screen.getByLabelText(/From day/), '28')
-			await user.selectOptions(screen.getByLabelText(/To day/), '3')
+			await user.selectOptions(screen.getByLabelText(/First day/), '28')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '3')
 
 			expect(screen.getByRole('button', { name: 'Save suggestion' })).toBeDisabled()
 		})
@@ -172,8 +172,8 @@ describe('RecurringSpendingForm', () => {
 			renderForm({ mocks: [registerMutation] })
 
 			await user.type(screen.getByLabelText(/Amount/), '12.40')
-			await user.selectOptions(screen.getByLabelText(/From day/), '5')
-			await user.selectOptions(screen.getByLabelText(/To day/), '20')
+			await user.selectOptions(screen.getByLabelText(/First day/), '5')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '20')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
 			await user.click(screen.getByRole('button', { name: 'Save suggestion' }))
 
@@ -185,8 +185,8 @@ describe('RecurringSpendingForm', () => {
 			renderForm({ mocks: [{ ...registerMutation, result: undefined, error: new Error('Something went wrong') }] })
 
 			await user.type(screen.getByLabelText(/Amount/), '12.40')
-			await user.selectOptions(screen.getByLabelText(/From day/), '5')
-			await user.selectOptions(screen.getByLabelText(/To day/), '20')
+			await user.selectOptions(screen.getByLabelText(/First day/), '5')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '20')
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
 			await user.click(screen.getByRole('button', { name: 'Save suggestion' }))
 
@@ -199,8 +199,8 @@ describe('RecurringSpendingForm', () => {
 			renderForm({ suggestionToEdit: suggestion })
 
 			expect(screen.getByLabelText(/Amount/)).toHaveValue(50)
-			expect(screen.getByLabelText(/From day/)).toHaveValue('1')
-			expect(screen.getByLabelText(/To day/)).toHaveValue('5')
+			expect(screen.getByLabelText(/First day/)).toHaveValue('1')
+			expect(screen.getByLabelText(/Last day/)).toHaveValue('5')
 			expect(screen.getByText(/Home › Electricity bill/)).toBeVisible()
 		})
 
@@ -230,7 +230,7 @@ describe('RecurringSpendingForm', () => {
 			const user = userEvent.setup()
 			renderForm({ suggestionToEdit: suggestion })
 
-			await user.selectOptions(screen.getByLabelText(/To day/), '6')
+			await user.selectOptions(screen.getByLabelText(/Last day/), '6')
 
 			expect(screen.getByRole('button', { name: 'Save changes' })).toBeEnabled()
 		})

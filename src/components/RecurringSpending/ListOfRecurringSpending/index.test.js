@@ -112,7 +112,7 @@ describe('ListOfRecurringSpending', () => {
 	it('explains that suggestions log no spending until saved on the dashboard', () => {
 		renderList()
 
-		expect(screen.getByText('Each suggestion shows on the dashboard on its days. No spending is logged until you tap Save there.')).toBeVisible()
+		expect(screen.getByText('Each suggestion shows on the dashboard on its days. No spending is logged until you tap Log there.')).toBeVisible()
 	})
 
 	it('shows the notice passed by the form after saving', () => {
