@@ -21,12 +21,12 @@ const SPENDING = [
 	{ to: '/spending/add', label: 'Add spending', Icon: BsCartPlus },
 	{ to: '/spending/overview', label: 'Spending overview', Icon: BsBarChart },
 	{ to: '/spending/list', label: 'Spending list', Icon: BsListUl },
-	{ to: '/spending-suggestion/list', label: 'Spending suggestions', Icon: BsArrowRepeat },
 	{ to: '/spending/this-month', label: 'This month', Icon: BsCalendarEvent },
 	{ to: '/spending/last-12-months', label: 'Last 12 months', Icon: BsCalendarRange },
 	{ to: '/spending/month-by-month', label: 'Month by month', Icon: BsCalendar3 },
 	{ to: '/spending/put-aside', label: 'Put aside', Icon: BsPiggyBank },
-	{ to: '/spending/search', label: 'Spending search', Icon: BsSearch }
+	{ to: '/spending/search', label: 'Spending search', Icon: BsSearch },
+	{ to: '/spending-suggestion/list', label: 'Spending suggestions', Icon: BsArrowRepeat }
 ]
 
 const MONTHLY_BALANCE = [
