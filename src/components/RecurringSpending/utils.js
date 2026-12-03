@@ -10,16 +10,23 @@ export const formatDayRange = (startDay, endDay) => {
 	return `Days ${startDay} to ${endDay}`
 }
 
+const FIRST_DAY_OF_MONTH = 1
+const LAST_DAY_OF_MONTH = 31
+
 /**
  * Full sentence that explains when a recurring spending is suggested
- * @example describeDayRange(1, 5) // 'Shows from day 1 to day 5.'
+ * @example describeDayRange(1, 5) // 'Suggested on the dashboard from day 1 to day 5.'
  */
 export const describeDayRange = (startDay, endDay) => {
-	if (startDay === endDay) {
-		return `Shows on day ${startDay}.`
+	if (startDay === FIRST_DAY_OF_MONTH && endDay === LAST_DAY_OF_MONTH) {
+		return 'Suggested on the dashboard every day.'
 	}
 
-	return `Shows from day ${startDay} to day ${endDay}.`
+	if (startDay === endDay) {
+		return `Suggested on the dashboard on day ${startDay}.`
+	}
+
+	return `Suggested on the dashboard from day ${startDay} to day ${endDay}.`
 }
 
 export const RECURRING_SPENDING_LIST_PATH = '/recurring-spending/list'

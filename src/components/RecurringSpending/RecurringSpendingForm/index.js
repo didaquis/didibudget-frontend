@@ -166,6 +166,15 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 					}
 				</div>
 
+				{
+					isEditing && (
+						<div className="mb-4">
+							<ToggleButton text="Suggest on the dashboard" onToggle={setIsActive} isOnByDefault={initial.isActive} isDisabled={isDisabled} />
+							<small className="form-text text-white-50 d-block">{isActive ? 'Turn it off to pause it.' : 'Paused. It is not suggested on the dashboard.'}</small>
+						</div>
+					)
+				}
+
 				<div className="mb-4" role="group" aria-labelledby="recurringSpendingFormCategoryLabel">
 					<p id="recurringSpendingFormCategoryLabel" className="text-light mb-1">Category <span className="text-danger">*</span></p>
 					<CategoryPicker
@@ -174,11 +183,6 @@ export const RecurringSpendingForm = ({ categories, frequentCategories, suggesti
 						selected={selected}
 						onSelect={setSelected}
 					/>
-				</div>
-
-				<div className="mb-4">
-					<ToggleButton text="Active" onToggle={setIsActive} isOnByDefault={initial.isActive} isDisabled={isDisabled} />
-					<small className="form-text text-white-50 d-block">Paused recurring spending is not suggested on the dashboard.</small>
 				</div>
 
 				<div>

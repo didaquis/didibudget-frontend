@@ -126,7 +126,7 @@ describe('RecurringSpendingForm', () => {
 			await user.selectOptions(screen.getByLabelText(/From day/), '1')
 			await user.selectOptions(screen.getByLabelText(/To day/), '5')
 
-			expect(screen.getByText('Shows from day 1 to day 5.')).toBeVisible()
+			expect(screen.getByText('Suggested on the dashboard from day 1 to day 5.')).toBeVisible()
 		})
 
 		it('moves To day along when From day passes it', async () => {
@@ -161,10 +161,10 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.getByRole('button', { name: 'Save recurring spending' })).toBeDisabled()
 		})
 
-		it('starts active', () => {
+		it('does not offer pausing', () => {
 			renderForm()
 
-			expect(screen.getByRole('switch', { name: 'Active' })).toBeChecked()
+			expect(screen.queryByRole('switch', { name: 'Suggest on the dashboard' })).not.toBeInTheDocument()
 		})
 
 		it('saves the recurring spending and goes back to the list', async () => {
@@ -204,6 +204,21 @@ describe('RecurringSpendingForm', () => {
 			expect(screen.getByText(/Home › Electricity bill/)).toBeVisible()
 		})
 
+		it('shows whether it is suggested on the dashboard', () => {
+			renderForm({ suggestionToEdit: { ...suggestion, isActive: false } })
+
+			expect(screen.getByRole('switch', { name: 'Suggest on the dashboard' })).not.toBeChecked()
+		})
+
+		it('says a paused recurring spending is not suggested', async () => {
+			const user = userEvent.setup()
+			renderForm({ suggestionToEdit: suggestion })
+
+			await user.click(screen.getByRole('switch', { name: 'Suggest on the dashboard' }))
+
+			expect(screen.getByText('Paused. It is not suggested on the dashboard.')).toBeVisible()
+		})
+
 		it('keeps saving disabled until a field changes', () => {
 			renderForm({ suggestionToEdit: suggestion })
 
@@ -224,7 +239,7 @@ describe('RecurringSpendingForm', () => {
 			const user = userEvent.setup()
 			renderForm({ suggestionToEdit: suggestion, mocks: [updateMutation] })
 
-			await user.click(screen.getByRole('switch', { name: 'Active' }))
+			await user.click(screen.getByRole('switch', { name: 'Suggest on the dashboard' }))
 			await user.click(screen.getByRole('button', { name: 'Change' }))
 			await user.click(screen.getByRole('button', { name: /Taxes/ }))
 			await user.click(screen.getByRole('button', { name: 'Save changes' }))
