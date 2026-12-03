@@ -10,6 +10,7 @@ colors:
   field-white: "#ffffff"
   ink-dark: "#212529"
   danger: "#dc3545"
+  danger-text: "#ea868f"
   success: "#198754"
   info-tint: "#cff4fc"
 typography:
@@ -121,6 +122,7 @@ Near-black page, one cool accent for interaction, and one warm brand colour used
 
 ### Status
 - **Danger** (`danger`): `ErrorAlert`, required-field asterisks, destructive actions. Failures only.
+- **Danger Text** (`danger-text`): the inline error under a field (`.invalid-feedback`), set once in `src/styles.css`. Bootstrap's `danger` is 3.4:1 on the dark page; this is 6.1:1.
 - **Success** (`success`): positive confirmation states.
 - **Info Tint** (`info-tint`): the background of `EmptyState` (`alert-info`) and `table-info` rows.
 
@@ -197,6 +199,8 @@ Gently rounded corners (0.25rem) on buttons, inputs, cards and badges, which is 
 - **Style:** default Bootstrap `form-control` / `form-select`: white, dark text, gray 1px border, 0.25rem radius.
 - **Labels:** `text-light` above the field. Required fields carry a `text-danger` asterisk.
 - **Help text:** muted white `form-text` below the field.
+- **Field error:** once a typed value is wrong, the field gets `is-invalid` with `aria-invalid`, and an `invalid-feedback` line in `danger-text` takes the help text's place, linked with `aria-describedby`. An empty field shows no error.
+- **Submit helper:** `SubmitButtonHelper`, a muted line under the submit button that says what still blocks it: first the empty fields ("Add an amount and a category to save."), then the first wrong value. With nothing to say, the line stays invisible so the layout doesn't jump.
 - **Focus:** Bootstrap default (blue border plus a soft ring).
 - **Date pickers:** react-widgets; read-only inputs that open a calendar keep a pointer cursor.
 

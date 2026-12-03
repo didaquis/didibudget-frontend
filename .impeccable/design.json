@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T22:35:59Z",
+  "generatedAt": "2026-12-03T23:06:23Z",
   "title": "Design System: didibudget",
   "extensions": {
     "colorMeta": {
@@ -12,6 +12,7 @@
       "field-white": { "role": "neutral", "displayName": "Field White" },
       "ink-dark": { "role": "neutral", "displayName": "Ink Dark" },
       "danger": { "role": "status", "displayName": "Danger" },
+      "danger-text": { "role": "status", "displayName": "Danger Text" },
       "success": { "role": "status", "displayName": "Success" },
       "info-tint": { "role": "status", "displayName": "Info Tint" }
     },

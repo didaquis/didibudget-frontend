@@ -13,3 +13,8 @@
 	background-color: var(--bs-info);
 	border-color: var(--bs-info);
 }
+
+/* Bootstrap's invalid red is 3.4:1 on the dark page; DESIGN.md danger-text */
+.invalid-feedback {
+	color: #ea868f;
+}

@@ -161,4 +161,28 @@ describe('LoginForm', () => {
 		expect(screen.getByRole('alert')).toBeVisible()
 		expect(screen.getByText('Invalid credentials'))
 	})
+
+	it('names the empty fields under the button', () => {
+		render(
+			<MockedProvider mocks={[]} cache={customCache}>
+				<LoginForm activateAuth={vi.fn()} />
+			</MockedProvider>
+		)
+
+		expect(screen.getByText('Add your email and your password to log in.')).toBeVisible()
+	})
+
+	it('asks for a valid email when the email is malformed', async () => {
+		const user = userEvent.setup()
+		render(
+			<MockedProvider mocks={[]} cache={customCache}>
+				<LoginForm activateAuth={vi.fn()} />
+			</MockedProvider>
+		)
+
+		await user.type(screen.getByRole('textbox', { name: /Email/i }), 'example@')
+		await user.type(screen.getByLabelText(/Password/i), 'secret')
+
+		expect(screen.getByText('Enter a valid email address.')).toBeVisible()
+	})
 })

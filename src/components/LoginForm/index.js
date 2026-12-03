@@ -4,12 +4,21 @@ import PropTypes from 'prop-types'
 
 import { ErrorAlert } from '../ErrorAlert'
 import { SubmitButton } from '../SubmitButton'
-import { SubmitButtonHelper } from '../SubmitButtonHelper'
+import { SubmitButtonHelper, describeMissingFields } from '../SubmitButtonHelper'
 
 import { useInputValue } from '../../hooks/useInputValue'
-import { validateLoginForm } from '../../utils/validations'
+import { isValidEmail, validateLoginForm } from '../../utils/validations'
 
 import { LOGIN } from '../../gql/mutations/auth'
+
+const describeLoginProblem = (email, password) => {
+	const missing = [!email && 'your email', !password && 'your password'].filter(Boolean)
+	if (missing.length > 0) {
+		return describeMissingFields(missing, 'log in')
+	}
+
+	return isValidEmail(email) ? null : 'Enter a valid email address.'
+}
 
 export const LoginForm = ({ activateAuth }) => {
 
@@ -65,7 +74,7 @@ export const LoginForm = ({ activateAuth }) => {
 									</Fragment>
 							}
 						</SubmitButton>
-						<SubmitButtonHelper mustShowHelper={!validateLoginForm(email.value, password.value)}></SubmitButtonHelper>
+						<SubmitButtonHelper message={describeLoginProblem(email.value, password.value)} />
 						{
 							error && <ErrorAlert errorMessage={error} variant="form" />
 						}

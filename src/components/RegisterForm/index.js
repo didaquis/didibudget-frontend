@@ -4,12 +4,29 @@ import PropTypes from 'prop-types'
 
 import { ErrorAlert } from '../ErrorAlert'
 import { SubmitButton } from '../SubmitButton'
-import { SubmitButtonHelper } from '../SubmitButtonHelper'
+import { SubmitButtonHelper, describeMissingFields } from '../SubmitButtonHelper'
 
 import { useInputValue } from '../../hooks/useInputValue'
-import { validateRegisterForm } from '../../utils/validations'
+import { isValidEmail, isValidPassword, validateRegisterForm } from '../../utils/validations'
 
 import { REGISTER } from '../../gql/mutations/auth'
+
+const describeRegisterProblem = (email, password, repeatPassword) => {
+	const missing = [!email && 'your email', !password && 'a password', !repeatPassword && 'the password again'].filter(Boolean)
+	if (missing.length > 0) {
+		return describeMissingFields(missing, 'create an account')
+	}
+
+	if (!isValidEmail(email)) {
+		return 'Enter a valid email address.'
+	}
+
+	if (!isValidPassword(password)) {
+		return 'The password doesn\'t follow the rules above.'
+	}
+
+	return password === repeatPassword ? null : 'The passwords don\'t match.'
+}
 
 export const RegisterForm = ({ activateAuth }) => {
 
@@ -101,7 +118,7 @@ export const RegisterForm = ({ activateAuth }) => {
 								</Fragment>
 						}
 					</SubmitButton>
-					<SubmitButtonHelper mustShowHelper={!validateRegisterForm(email.value, password.value, repeatPassword.value)}></SubmitButtonHelper>
+					<SubmitButtonHelper message={describeRegisterProblem(email.value, password.value, repeatPassword.value)} />
 					{
 						error && <ErrorAlert errorMessage={error} variant="form" />
 					}

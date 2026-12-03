@@ -26,4 +26,8 @@ describe('describeDayRange', () => {
 	test('describes the whole month as every day', () => {
 		expect(describeDayRange(1, 31)).toBe('Suggested on the dashboard every day.')
 	})
+
+	test('describes the days of a paused suggestion as conditional', () => {
+		expect(describeDayRange(1, 5, false)).toBe('When on, it is suggested from day 1 to day 5.')
+	})
 })
