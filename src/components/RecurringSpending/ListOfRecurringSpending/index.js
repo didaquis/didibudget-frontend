@@ -52,7 +52,7 @@ export const ListOfRecurringSpending = ({ suggestions, refetch }) => {
 		<section>
 			<SuccessToast notice={notice} />
 
-			<p className="text-white-50">Each suggestion shows on the dashboard on its days. No spending is logged until you tap Save there.</p>
+			<p className="text-white-50">Each suggestion shows on the dashboard on its days. No spending is logged until you tap Log there.</p>
 
 			<div className="d-grid d-md-block mb-4">
 				<Link to="/spending-suggestion/add" className="btn btn-lg btn-outline-info">Add spending suggestion</Link>
